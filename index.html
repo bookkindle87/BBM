@@ -85,7 +85,10 @@
   .sync-pill.synced .sync-dot { background: var(--sage-olive); }
   .sync-pill.error .sync-dot { background: var(--terracotta-rust); }
 
-  .topbar-right { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  <div class="topbar-right">
+    <button type="button" class="btn btn-sand" onclick="muatDariSheet(true)">Sync Semua dari Sheet</button>
+    <button type="button" class="btn btn-mocha" onclick="syncAllToSheets(false)">Sync Semua ke Sheet</button>
+  </div>
 
   .btn {
     border: none;
@@ -1153,10 +1156,9 @@
     else if (syncMeta.state === 'error') { pill.classList.add('error'); txt.innerText = `Gagal sync • Draft lokal${t ? ' (' + t + ')' : ''}`; }
     else txt.innerText = `Draft lokal${t ? ' • last sync ' + t : ' • Belum sync'}`;
   }
-  function scheduleAutoSync() {
-    if (!document.getElementById('auto_sync_toggle').checked || !SHEET_API_URL) return;
-    clearTimeout(autoSyncTimer);
-    autoSyncTimer = setTimeout(() => syncAllToSheets(true), 900);
+ function scheduleAutoSync() {
+  return;
+}
   }
   function toggleChecklistStyle(rowNum) {
     const cb = document.getElementById(`chk_row_${rowNum}`), wrap = document.getElementById(`chk_wrap_${rowNum}`);
@@ -1630,7 +1632,7 @@
     setCalendarValue('dur_h1', tgl_pulang_h1.value);
     setCalendarValue('dur_h2', tgl_pulang_h2.value);
     loadLocalState(); renderLogBBM(); renderExpenses(); renderPackingStack(); hitungMeteran(); hitungDurasiAll();
-    if (SHEET_API_URL && auto_sync_toggle.checked) muatDariSheet(false);
+    if (SHEET_API_URL) muatDariSheet(false);
   });
 </script>
 </body>
