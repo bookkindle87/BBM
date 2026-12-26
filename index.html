@@ -1,0 +1,1637 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Road Trip 13 Malam • Log BBM, Checklist, Durasi, Pengeluaran & Packing</title>
+<style>
+  :root {
+    --soft-peach: #D9A08B;
+    --pistachio: #A9B68B;
+    --clotted-cream: #F3E5CB;
+
+    --soft-linen: #F5F5ED;
+    --warm-sand: #C8C3AE;
+    --caramel-clay: #C1A78B;
+    --mocha-earth: #67503C;
+    --smoky-stone: #848388;
+
+    --sage-olive: #6D7A62;
+    --sage-soft: #E8ECE4;
+    --slate-blue: #526778;
+    --checked-bg: #DCE6D5;
+    --checked-border: #6D7A62;
+
+    --terracotta-rust: #8C5846;
+
+    --exp-terracotta: #9E624E;
+    --exp-soft: #F3E9E4;
+    --exp-accent: #C78A72;
+
+    --bg: var(--clotted-cream);
+    --card: #FFFDF8;
+    --border: var(--warm-sand);
+    --soft-box: #EFE6D5;
+  }
+
+  * {
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+
+  body {
+    background: linear-gradient(180deg, var(--clotted-cream) 0%, var(--soft-linen) 55%, #ECE6D8 100%);
+    color: var(--mocha-earth);
+    margin: 0;
+    padding: 14px;
+    line-height: 1.45;
+    min-height: 100vh;
+  }
+
+  .container { max-width: 960px; margin: auto; }
+
+  .topbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    position: sticky;
+    top: 8px;
+    z-index: 100;
+    background: rgba(243, 229, 203, 0.94);
+    backdrop-filter: blur(6px);
+    padding: 6px 8px;
+    border-radius: 10px;
+    border: 1.5px solid var(--soft-peach);
+  }
+
+  .sync-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: #F9EFE4;
+    color: var(--mocha-earth);
+    border: 1px solid var(--soft-peach);
+  }
+  .sync-pill.synced { background: #E3ECD8; color: #263B20; border-color: var(--pistachio); }
+  .sync-pill.error { background: #F4E2DC; color: #6E2F21; border-color: var(--terracotta-rust); }
+  .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--soft-peach); }
+  .sync-pill.synced .sync-dot { background: var(--sage-olive); }
+  .sync-pill.error .sync-dot { background: var(--terracotta-rust); }
+
+  .topbar-right { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  .btn {
+    border: none;
+    color: #fff;
+    padding: 9px 13px;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 12px;
+    box-shadow: 0 2px 6px rgba(103, 80, 60, 0.18);
+  }
+  .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  .btn-mocha { background: var(--mocha-earth); }
+  .btn-clay { background: var(--soft-peach); color: #3D2B20; }
+  .btn-stone { background: var(--smoky-stone); }
+  .btn-sand { background: var(--clotted-cream); color: var(--mocha-earth); border: 1px solid var(--warm-sand); }
+  .btn-slate { background: var(--slate-blue); color: #fff; }
+  .btn-sage { background: var(--pistachio); color: #25301E; }
+  .btn-exp { background: var(--exp-terracotta); color: #fff; }
+
+  .status-bar {
+    display: none;
+    background: var(--mocha-earth);
+    color: var(--clotted-cream);
+    padding: 9px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 12px;
+    text-align: center;
+    border-left: 4px solid var(--soft-peach);
+  }
+
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tab {
+    flex: 1 1 150px;
+    padding: 12px 8px;
+    text-align: center;
+    background: var(--clotted-cream);
+    color: var(--mocha-earth);
+    border: 1.5px solid var(--soft-peach);
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 12px;
+  }
+  .tab:nth-child(2) { border-color: var(--pistachio); background: #EEF2E6; }
+  .tab:nth-child(3) { border-color: #9FB0BE; background: #EAF0F4; }
+  .tab.tab-exp { border-color: var(--soft-peach); background: #F9EAE3; }
+  .tab.tab-pack { border-color: var(--sage-olive); background: #E9EFE2; }
+  .tab.active { background: var(--mocha-earth); color: var(--clotted-cream); border-color: var(--mocha-earth); }
+  .tab:nth-child(2).active { background: var(--sage-olive); color: #F7F8F5; border-color: var(--sage-olive); }
+  .tab:nth-child(3).active { background: var(--slate-blue); color: #F4F6F8; border-color: var(--slate-blue); }
+  .tab.tab-exp.active { background: var(--exp-terracotta); color: #FFF8F5; border-color: var(--exp-terracotta); }
+  .tab.tab-pack.active { background: #4F6249; color: #F7F9F2; border-color: #4F6249; }
+
+  .page { display: none; }
+  .page.active { display: block; }
+
+  .header-box {
+    background: linear-gradient(135deg, var(--mocha-earth) 0%, #8C6450 100%);
+    color: var(--clotted-cream);
+    padding: 20px;
+    border-radius: 14px;
+    margin-bottom: 16px;
+    border: 1.5px solid var(--soft-peach);
+  }
+  .header-box.header-rumah {
+    background: linear-gradient(135deg, var(--sage-olive) 0%, var(--pistachio) 100%);
+    color: #F8F9F4;
+    border-color: var(--pistachio);
+  }
+  .header-box.header-durasi {
+    background: linear-gradient(135deg, var(--slate-blue) 0%, #6F879B 100%);
+    color: #F4F6F8;
+    border-color: #A7B8C6;
+  }
+  .header-box.header-exp {
+    background: linear-gradient(135deg, var(--exp-terracotta) 0%, var(--soft-peach) 100%);
+    color: #FFF8F5;
+    border-color: var(--soft-peach);
+  }
+  .header-box.header-pack {
+    background: linear-gradient(135deg, #4F6249 0%, var(--pistachio) 100%);
+    color: #F8F9F4;
+    border-color: var(--pistachio);
+  }
+
+  .badge {
+    background: var(--soft-peach);
+    color: #3B281E;
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .header-rumah .badge, .header-pack .badge { background: var(--clotted-cream); color: #36412F; }
+  .header-durasi .badge { background: var(--clotted-cream); color: var(--slate-blue); }
+  .header-exp .badge { background: var(--clotted-cream); color: #6A3D2F; }
+
+  .header-box h1 { margin: 0 0 4px 0; font-size: 22px; font-family: Georgia, serif; }
+  .header-box p { margin: 0 0 12px 0; font-size: 13px; opacity: 0.95; }
+
+  .section {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    overflow: visible;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 8px rgba(103, 80, 60, 0.07);
+  }
+  .sec-title {
+    padding: 12px 16px;
+    color: #fff;
+    font-weight: 700;
+    font-size: 13px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    border-radius: 10px 10px 0 0;
+  }
+  .sec-title-meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; position: relative; }
+  .sec-date-btn {
+    min-width: 160px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--clotted-cream);
+    color: var(--mocha-earth);
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  .sec-date-btn:hover { background: #F7E8DE; }
+  .bg-clay { background: var(--soft-peach); color: #3B281E; }
+  .bg-stone { background: linear-gradient(90deg, var(--mocha-earth), var(--smoky-stone)); }
+  .bg-sage { background: linear-gradient(90deg, var(--sage-olive), var(--pistachio)); }
+  .bg-slate { background: var(--slate-blue); }
+  .bg-rust { background: var(--terracotta-rust); }
+  .bg-exp { background: linear-gradient(90deg, var(--exp-terracotta), var(--soft-peach)); }
+  .bg-pack { background: linear-gradient(90deg, #4F6249, var(--pistachio)); }
+  .sec-body { padding: 16px; }
+
+  .tab-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+  .toolbar-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+  .toolbar-left { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+  label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: var(--smoky-stone);
+    text-transform: uppercase;
+  }
+  input[type="text"], select {
+    width: 100%;
+    padding: 10px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    background: var(--clotted-cream);
+    color: var(--mocha-earth);
+    outline: none;
+  }
+  input[type="text"]:focus, select:focus { border-color: var(--soft-peach); }
+  .select-compact { width: auto; min-width: 130px; padding: 8px 10px; font-size: 13px; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 540px) { .grid-2 { grid-template-columns: 1fr; } }
+
+  .readonly-box {
+    background: var(--soft-box);
+    border: 1.5px solid var(--border);
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--mocha-earth);
+    min-height: 40px;
+  }
+  .readonly-accent { background: #F7E5DC; border-color: var(--soft-peach); }
+
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th {
+    text-align: left;
+    font-size: 10px;
+    color: var(--smoky-stone);
+    padding: 8px 6px;
+    border-bottom: 1.5px solid var(--border);
+    text-transform: uppercase;
+  }
+  td { padding: 7px 6px; border-bottom: 1px solid var(--soft-box); vertical-align: middle; }
+  tr.selected-row { background: #F7E7DF; }
+  tr.selected-exp { background: #F8EAE2; }
+  .num-badge {
+    background: var(--clotted-cream);
+    border: 1px solid var(--pistachio);
+    color: var(--mocha-earth);
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+    display: inline-block;
+    font-size: 11px;
+  }
+
+  .day-blocks { display: flex; flex-direction: column; gap: 14px; }
+  .day-block {
+    background: var(--card);
+    border: 1.5px solid var(--soft-peach);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(158, 98, 78, 0.08);
+  }
+  .day-block-header {
+    padding: 10px 15px;
+    color: #FFFDF8;
+    font-weight: 700;
+    font-size: 13px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+  .day-sub { background: rgba(243, 229, 203, 0.28); color: #FFFDF8; padding: 3px 10px; border-radius: 999px; font-size: 12px; }
+  .day-block-body { padding: 10px 14px; }
+  .cat-text { font-size: 12px; font-weight: 600; color: var(--mocha-earth); }
+  .formula-tag {
+    display: inline-block;
+    margin-left: 5px;
+    padding: 1px 6px;
+    border-radius: 5px;
+    font-size: 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    background: var(--clotted-cream);
+    color: #6A3D2F;
+    border: 1px solid var(--soft-peach);
+  }
+
+  .summary-box {
+    background: linear-gradient(135deg, var(--mocha-earth) 0%, #836252 100%);
+    color: var(--clotted-cream);
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 1.5px solid var(--soft-peach);
+  }
+  .summary-box.summary-exp {
+    background: linear-gradient(135deg, var(--exp-terracotta) 0%, var(--soft-peach) 100%);
+    color: #FFF8F5;
+  }
+  .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+  @media (max-width: 540px) { .summary-grid { grid-template-columns: 1fr; } }
+  .sum-item label { color: var(--clotted-cream); font-size: 10px; }
+  .sum-val { background: var(--clotted-cream); color: var(--mocha-earth); padding: 10px; border-radius: 8px; font-weight: 700; font-size: 14px; }
+  .total-rp { margin-top: 12px; display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; align-items: center; }
+  .total-rp-val { background: var(--soft-peach); color: #3B281E; padding: 10px 12px; border-radius: 8px; font-weight: 700; font-size: 16px; }
+  .summary-exp .total-rp-val { background: var(--clotted-cream); color: #6A3D2F; }
+
+  .chk-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+    margin-bottom: 6px;
+    border-radius: 9px;
+    border: 1px solid var(--pistachio);
+    background: #F7F9F2;
+  }
+  .chk-row input[type="checkbox"] { width: 19px; height: 19px; accent-color: var(--sage-olive); cursor: pointer; flex-shrink: 0; }
+  .chk-text strong { display: block; font-size: 13px; color: #2F3A2B; }
+  .chk-text small { color: var(--smoky-stone); font-size: 11px; }
+  .chk-row.is-checked { background: #E3ECD8; border-color: var(--sage-olive); }
+  .chk-row.is-checked .chk-text strong { color: #263B20; text-decoration: line-through; }
+
+  .pack-filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .pack-chip {
+    border: 1.5px solid var(--warm-sand);
+    background: var(--clotted-cream);
+    color: var(--mocha-earth);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .pack-chip.active { background: #4F6249; color: #FFFDF8; border-color: #4F6249; }
+
+  .pack-stack { display: flex; flex-direction: column; gap: 12px; }
+  .pack-block {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(103, 80, 60, 0.06);
+  }
+  .pack-block-head {
+    padding: 11px 14px;
+    color: #FFFDF8;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .pack-block[data-owner="Mama"] .pack-block-head { background: var(--exp-terracotta); }
+  .pack-block[data-owner="Papa"] .pack-block-head { background: var(--slate-blue); }
+  .pack-block[data-owner="William"] .pack-block-head { background: var(--sage-olive); }
+  .pack-block[data-owner="Bersama"] .pack-block-head { background: var(--mocha-earth); }
+
+  .pack-block-left { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; }
+  .pack-block-right { display: flex; align-items: center; gap: 8px; }
+  .pack-col-count { background: rgba(243, 229, 203, 0.28); padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .pack-progress-wrap { height: 5px; background: var(--soft-box); width: 100%; }
+  .pack-progress-bar { height: 100%; background: #4F6249; transition: width 0.2s ease; }
+  .pack-block-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 7px; }
+  .pack-block.is-collapsed .pack-block-body { display: none; }
+
+  .pack-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    border: 1px solid var(--pistachio);
+    background: var(--clotted-cream);
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .pack-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: #4F6249; cursor: pointer; flex-shrink: 0; margin-top: 1px; }
+  .pack-item-main { flex: 1; min-width: 0; }
+  .pack-item-main strong { display: block; font-size: 13px; color: var(--mocha-earth); text-decoration: none; }
+  .pack-item-main small { display: block; font-size: 11px; color: var(--smoky-stone); }
+  .pack-item-actions { display: flex; gap: 4px; }
+  .pack-mini-btn { border: 1px solid var(--warm-sand); background: #FFFDF8; color: var(--mocha-earth); border-radius: 5px; padding: 3px 8px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .pack-item.is-checked { background: #C9DEC0; border-color: #4F6249; }
+  .pack-item.is-checked .pack-item-main strong { color: #21361B; text-decoration: none; }
+  .pack-item.is-checked .pack-item-main small { color: #395131; }
+  .pack-item.is-selected { outline: 2px solid var(--exp-terracotta); }
+
+  .cp-row { display: grid; grid-template-columns: 2fr 96px 56px; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--border); }
+  .dur-bar { background: var(--clotted-cream); border: 1px solid var(--border); padding: 7px 12px; border-radius: 8px; font-size: 12px; display: flex; justify-content: space-between; margin: 5px 0; }
+  .leg-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 10px 0 8px; }
+  .leg-chip { background: #F8F3E6; border: 1px solid var(--pistachio); border-radius: 9px; padding: 8px 10px; }
+  .leg-chip span { display: block; font-size: 10px; text-transform: uppercase; color: var(--smoky-stone); font-weight: 700; }
+  .leg-chip strong { font-size: 13px; color: var(--mocha-earth); }
+  .dur-total { background: var(--slate-blue); color: #F4F6F8; padding: 12px 14px; border-radius: 8px; display: flex; justify-content: space-between; font-weight: 700; font-size: 13px; margin-top: 10px; }
+  @media (max-width: 600px) {
+    .leg-grid { grid-template-columns: 1fr; }
+    .sec-date-btn { width: 100%; }
+  }
+
+  .modal-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(103, 80, 60, 0.55);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-card {
+    background: var(--card);
+    border: 2px solid var(--soft-peach);
+    border-radius: 14px;
+    width: 100%;
+    max-width: 560px;
+    max-height: 92vh;
+    overflow-y: auto;
+    box-shadow: 0 14px 36px rgba(0,0,0,0.28);
+  }
+  .modal-header { background: linear-gradient(90deg, var(--mocha-earth), var(--soft-peach)); color: var(--clotted-cream); padding: 14px 18px; display: flex; justify-content: space-between; align-items: center; }
+  .modal-header.header-exp { background: linear-gradient(90deg, var(--exp-terracotta), var(--soft-peach)); color: #FFF8F5; }
+  .modal-header.header-pack { background: linear-gradient(90deg, #4F6249, var(--pistachio)); color: #FFFDF8; }
+  .modal-header h2 { margin: 0; font-size: 15px; font-family: Georgia, serif; }
+  .modal-close { background: transparent; border: 1px solid var(--clotted-cream); color: var(--clotted-cream); border-radius: 6px; padding: 4px 10px; cursor: pointer; font-weight: 700; }
+  .modal-body { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+  .modal-footer { padding: 12px 18px; background: var(--clotted-cream); display: flex; gap: 8px; justify-content: flex-end; border-top: 1px solid var(--border); }
+  .note { font-size: 11px; color: var(--smoky-stone); font-style: italic; margin: 0; }
+
+  .date-field-wrap { position: relative; }
+  .date-picker-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 12px;
+    border: 1.5px solid var(--soft-peach);
+    border-radius: 8px;
+    background: var(--clotted-cream);
+    color: var(--mocha-earth);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .date-picker-btn:hover { background: #F7E8DE; }
+  .cal-popover {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    width: 248px;
+    background: var(--card);
+    border: 1.5px solid var(--soft-peach);
+    border-radius: 10px;
+    box-shadow: 0 12px 28px rgba(103, 80, 60, 0.22);
+    padding: 10px;
+    z-index: 1200;
+  }
+  .date-field-wrap .cal-popover { right: auto; left: 0; }
+  .cal-popover.open { display: block; }
+  .cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; font-size: 12px; font-weight: 700; color: var(--mocha-earth); }
+  .cal-nav { background: var(--clotted-cream); border: 1px solid var(--pistachio); color: var(--mocha-earth); border-radius: 6px; width: 26px; height: 26px; cursor: pointer; font-weight: 700; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+  .cal-dow { font-size: 10px; font-weight: 700; color: var(--smoky-stone); padding: 4px 0; }
+  .cal-day { border: none; background: transparent; color: var(--mocha-earth); font-size: 12px; height: 30px; border-radius: 999px; cursor: pointer; }
+  .cal-day:hover { background: var(--clotted-cream); }
+  .cal-day.muted { color: #B4AFA2; }
+  .cal-day.selected { background: var(--sage-olive); color: #FFFDF8; font-weight: 700; }
+  .cal-foot { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--soft-box); display: flex; justify-content: space-between; align-items: center; }
+  .cal-today { background: transparent; border: none; color: var(--exp-terracotta); font-size: 12px; font-weight: 700; cursor: pointer; padding: 2px 4px; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="topbar">
+    <div class="sync-pill" id="sync_pill">
+      <span class="sync-dot"></span>
+      <span id="sync_pill_text">Draft lokal • Belum sync</span>
+    </div>
+    <div class="topbar-right">
+      <label style="display:flex;align-items:center;gap:5px;margin:0;cursor:pointer;">
+        <input type="checkbox" id="auto_sync_toggle" checked> Auto-Sync 2 Arah
+      </label>
+      <button type="button" class="btn btn-mocha" onclick="syncAllToSheets(false)">Simpan Semua ke Sheet</button>
+    </div>
+  </div>
+  <div class="status-bar" id="status_bar"></div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="bukaTab(0)">1. LOG BENSIN</div>
+    <div class="tab" onclick="bukaTab(1)">2. CHECKLIST RUMAH</div>
+    <div class="tab" onclick="bukaTab(2)">3. DURASI</div>
+    <div class="tab tab-exp" onclick="bukaTab(3)">4. PENGELUARAN</div>
+    <div class="tab tab-pack" onclick="bukaTab(4)">5. LIST PACKING</div>
+  </div>
+
+  <!-- TAB 1: LOG BENSIN -->
+  <div class="page active" id="page-0">
+    <div class="header-box">
+      <div class="badge">ROAD TRIP 13 MALAM • LOG BBM</div>
+      <h1>Catatan Pengisian Bensin</h1>
+      <p>Sinkron 2 arah dengan tab <strong>Catatan Bensin</strong> (tabel mulai baris 20).</p>
+    </div>
+
+    <div class="tab-actions">
+      <button type="button" class="btn btn-sand" onclick="muatDariSheet(true)">Muat dari Google Sheet</button>
+      <button type="button" class="btn btn-mocha" onclick="syncTabToSheet('fuel')">Simpan ke Google Sheet</button>
+      <button type="button" class="btn btn-clay" onclick="bukaPopupBBM(null)">+ Kalkulator &amp; Input BBM</button>
+      <button type="button" class="btn btn-stone" id="btn_edit_row" onclick="editBarisTerpilih()" disabled>Edit Baris</button>
+      <button type="button" class="btn btn-mocha" id="btn_del_row" onclick="hapusBarisTerpilih()" disabled>Hapus Baris</button>
+    </div>
+
+    <div class="section">
+      <div class="sec-title bg-stone"><span>LOG RIWAYAT PENGISIAN BBM (PERGI &amp; PULANG)</span></div>
+      <div class="sec-body">
+        <div class="toolbar-row">
+          <div class="toolbar-left">
+            <label for="filter_kendaraan" style="margin:0;">Kendaraan:</label>
+            <select id="filter_kendaraan" class="select-compact" onchange="onFilterChange()">
+              <option value="Veloz">Veloz</option>
+              <option value="Visto">Visto</option>
+            </select>
+            <span class="num-badge" id="odo_terakhir_badge">Odo Terakhir: -</span>
+          </div>
+          <span class="note" id="info_jumlah_baris">Klik baris untuk edit/hapus</span>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th><th>Tanggal</th><th>Jenis BBM</th><th>Odo Awal</th><th>Odo Akhir</th>
+                <th>Jarak</th><th>Total Bayar</th><th>Rp/km</th><th>km/L</th>
+              </tr>
+            </thead>
+            <tbody id="tbody_log_bbm"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="summary-box">
+      <div style="font-size:12px; font-weight:700; color:var(--clotted-cream);">RINGKASAN DATA TERAKHIR (AUTO)</div>
+      <div class="summary-grid">
+        <div class="sum-item"><label>TOTAL JARAK</label><div class="sum-val" id="sum_km">0 km</div></div>
+        <div class="sum-item"><label>RATA-RATA</label><div class="sum-val" id="sum_rp_km">Rp 0/km</div></div>
+        <div class="sum-item"><label>KM/L AKTUAL</label><div class="sum-val" id="sum_kml">0,0 km/L</div></div>
+      </div>
+      <div class="total-rp">
+        <span>TOTAL BAYAR BBM:</span>
+        <div class="total-rp-val" id="sum_rp">Rp 0</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 2: CHECKLIST RUMAH -->
+  <div class="page" id="page-1">
+    <div class="header-box header-rumah">
+      <div class="badge">PANDUAN BERANGKAT • CHECKLIST &amp; WAKTU</div>
+      <h1>Checklist Rumah</h1>
+      <p>Item pengecekan sebelum meninggalkan rumah &amp; meteran Listrik / Air PDAM.</p>
+    </div>
+
+    <div class="tab-actions">
+      <button type="button" class="btn btn-sand" onclick="muatDariSheet(true)">Muat dari Google Sheet</button>
+      <button type="button" class="btn btn-sage" onclick="syncTabToSheet('checklist')">Simpan ke Google Sheet</button>
+    </div>
+
+    <div class="section">
+      <div class="sec-title bg-sage"><span>1. CHECKLIST SEBELUM MENINGGALKAN RUMAH</span></div>
+      <div class="sec-body" id="list_rumah"></div>
+    </div>
+
+    <div class="section">
+      <div class="sec-title bg-slate"><span>2. METERAN LISTRIK &amp; PDAM</span></div>
+      <div class="sec-body">
+        <div class="grid-2" style="margin-bottom:10px;">
+          <div><label>LISTRIK BERANGKAT (kWh)</label><input type="text" id="kwh_awal" inputmode="numeric" placeholder="0" oninput="formatRibuan(this); hitungMeteran(); saveLocalState(true);"></div>
+          <div><label>LISTRIK PULANG (kWh)</label><input type="text" id="kwh_akhir" inputmode="numeric" placeholder="0" oninput="formatRibuan(this); hitungMeteran(); saveLocalState(true);"></div>
+        </div>
+        <div class="dur-bar"><span>Selisih Listrik:</span><strong id="selisih_kwh">0.0 kWh</strong></div>
+
+        <div class="grid-2" style="margin-top:14px; margin-bottom:10px;">
+          <div><label>AIR PDAM BERANGKAT (m³)</label><input type="text" id="pdam_awal" inputmode="numeric" placeholder="0" oninput="formatRibuan(this); hitungMeteran(); saveLocalState(true);"></div>
+          <div><label>AIR PDAM PULANG (m³)</label><input type="text" id="pdam_akhir" inputmode="numeric" placeholder="0" oninput="formatRibuan(this); hitungMeteran(); saveLocalState(true);"></div>
+        </div>
+        <div class="dur-bar"><span>Selisih Air PDAM:</span><strong id="selisih_pdam">0.00 m³</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: DURASI -->
+  <div class="page" id="page-2">
+    <div class="header-box header-durasi">
+      <div class="badge">LOG WAKTU &amp; SINKRONISASI DURASI</div>
+      <h1>Durasi Perjalanan</h1>
+      <p>Otomatis hitung selisih WIB &amp; WITA dengan Travel Date pop-up per perjalanan.</p>
+      <div class="grid-2">
+        <div>
+          <label style="color:#DCE3EA;">TAHUN PERJALANAN</label>
+          <input type="text" id="trip_year" value="2027" inputmode="numeric" maxlength="4" onchange="onYearChanged();" oninput="saveLocalState(true);">
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-actions">
+      <button type="button" class="btn btn-sand" onclick="muatDariSheet(true)">Muat dari Google Sheet</button>
+      <button type="button" class="btn btn-slate" onclick="syncTabToSheet('duration')">Simpan ke Google Sheet</button>
+      <button type="button" class="btn btn-stone" onclick="muatUlangDurasi()">Muat Ulang</button>
+      <button type="button" class="btn btn-mocha" onclick="resetDurasi()">Reset Durasi</button>
+    </div>
+
+    <div class="section">
+      <div class="sec-title bg-slate">
+        <span>LOG PERJALANAN PERGI: MALANG → KUTA</span>
+        <div class="sec-title-meta">
+          <input type="hidden" id="tgl_pergi" value="04/03/27">
+          <button type="button" class="sec-date-btn" onclick="toggleCalendar('dur_pergi', event)">
+            <span id="lbl_dur_pergi">4 Mar 2027</span><span>📅</span>
+          </button>
+          <div class="cal-popover" id="cal_dur_pergi"></div>
+        </div>
+      </div>
+      <div class="sec-body">
+        <div class="cp-row"><div><strong>1. Berangkat dari Malang</strong></div><input type="text" id="p1" placeholder="JJ:MM" maxlength="5" oninput="formatJam(this); hitungDurasiAll(); saveLocalState(true);"><span class="num-badge">WIB</span></div>
+        <div class="cp-row"><div><strong>2. Tiba di Pelabuhan Ketapang</strong></div><input type="text" id="p2" placeholder="JJ:MM" maxlength="5" oninput="formatJam(this); hitungDurasiAll(); saveLocalState(true);"><span class="num-badge">WIB</span></div>
+        <div class="cp-row"><div><strong>3. Selesai Menyeberang (Gilimanuk)</strong></div><input type="text" id="p3" placeholder="JJ:MM" maxlength="5" oninput="formatJam(this); hitungDurasiAll(); saveLocalState(true);"><span class="num-badge">WITA</span></div>
+        <div class="cp-row"><div><strong>4. Sampai di Tujuan (Kuta)</strong></div><input type="text" id="p4" placeholder="JJ:MM" maxlength="5" oninput="formatJam(this); hitungDurasiAll(); saveLocalState(true);"><span class="num-badge">WITA</span></div>
+        <div class="leg-grid">
+          <div class="leg-chip"><span>Darat Malang–Ketapang</span><strong id="dur_p12">0 jam 0 mnt</strong></div>
+          <div class="leg-chip"><span>Antre &amp; Feri</span><strong id="dur_p23">0 jam 0 mnt</strong></div>
+          <div class="leg-chip"><span>Darat Gilimanuk–Kuta</span><strong id="dur_p34">0 jam 0 mnt</strong></div>
+        </div>
+        <div class="dur-total"><span>TOTAL DURASI PERGI:</span><span id="dur_pergi_tot">0 jam 0 mnt</span></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-title bg-rust">
+        <span>LOG PULANG HARI 1: KUTA → BANYUWANGI</span>
+        <div class="sec-title-meta">
+          <input type="hidden" id="tgl_pulang_h1" value="16/03/27">
+          <button type="button" class="sec-date-btn" onclick="toggleCalendar('dur_h1', event)">
+            <span id="lbl_dur_h1">16 Mar 2027</span><span>📅</span>
+          </button>
+          <div class="cal-popover" id="cal_dur_h1"></div>
+        </div>
+      </div>
+      <div class="sec-body">
+        <div class="cp-row"><div><strong>1. Berangkat dari Kuta</strong></div><input type="text" id="b1" placeholder="JJ:MM" maxlength="5" oninput="formatJam(this); hitungDurasiAll(); saveLocalState(true);"><span class="num-badge">WITA</span></div>
+        <div class="cp-row"><div><strong>2. Tiba di Gilimanuk</strong></div><input type="text" id="b2" placeholder="JJ:MM" maxlength="5" oninput="formatJam(this); hitungDurasiAll(); saveLocalState(true);"><span class="num-badge">WITA</span></div>
+        <div class="cp-row"><div><strong>3. Selesai Menyeberang (Ketapang)</strong></div><input type="text" id="b3" placeholder="JJ:MM" maxlength="5" oninput="formatJam(this); hitungDurasiAll(); saveLocalState(true);"><span class="num-badge">WIB</span></div>
+        <div class="cp-row"><div><strong>4. Sampai Hotel Banyuwangi</strong></div><input type="text" id="b4" placeholder="JJ:MM" maxlength="5" oninput="formatJam(this); hitungDurasiAll(); saveLocalState(true);"><span class="num-badge">WIB</span></div>
+        <div class="leg-grid">
+          <div class="leg-chip"><span>Darat Kuta–Gilimanuk</span><strong id="dur_b12">0 jam 0 mnt</strong></div>
+          <div class="leg-chip"><span>Antre &amp; Feri</span><strong id="dur_b23">0 jam 0 mnt</strong></div>
+          <div class="leg-chip"><span>Ketapang–Banyuwangi</span><strong id="dur_b34">0 jam 0 mnt</strong></div>
+        </div>
+        <div class="dur-bar" style="background:var(--pistachio);color:#25301E;"><span>SUBTOTAL HARI 1:</span><strong id="dur_pulang_h1">0 jam 0 mnt</strong></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-title bg-clay">
+        <span>LOG PULANG HARI 2: BANYUWANGI → MALANG</span>
+        <div class="sec-title-meta">
+          <input type="hidden" id="tgl_pulang_h2" value="17/03/27">
+          <button type="button" class="sec-date-btn" onclick="toggleCalendar('dur_h2', event)">
+            <span id="lbl_dur_h2">17 Mar 2027</span><span>📅</span>
+          </button>
+          <div class="cal-popover" id="cal_dur_h2"></div>
+        </div>
+      </div>
+      <div class="sec-body">
+        <div class="cp-row"><div><strong>1. Berangkat Hotel Banyuwangi</strong></div><input type="text" id="b5" placeholder="JJ:MM" maxlength="5" oninput="formatJam(this); hitungDurasiAll(); saveLocalState(true);"><span class="num-badge">WIB</span></div>
+        <div class="cp-row"><div><strong>2. Sampai di Rumah (Malang)</strong></div><input type="text" id="b6" placeholder="JJ:MM" maxlength="5" oninput="formatJam(this); hitungDurasiAll(); saveLocalState(true);"><span class="num-badge">WIB</span></div>
+        <div class="dur-bar" style="background:var(--pistachio);color:#25301E;"><span>SUBTOTAL HARI 2:</span><strong id="dur_pulang_h2">0 jam 0 mnt</strong></div>
+        <div class="dur-total"><span>TOTAL WAKTU PULANG:</span><span id="dur_pulang_tot">0 jam 0 mnt</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: PENGELUARAN -->
+  <div class="page" id="page-3">
+    <div class="header-box header-exp">
+      <div class="badge">ROAD TRIP • SHEET EXPENSES</div>
+      <h1>Pengeluaran &amp; Oleh2</h1>
+      <p>Dikelompokkan per hari (1 hari = 1 blok). Input formula (mis. <code>=85000*3*1.1</code>) tetap disimpan sebagai formula.</p>
+    </div>
+
+    <div class="tab-actions">
+      <button type="button" class="btn btn-sand" onclick="muatDariSheet(true)">Muat dari Google Sheet</button>
+      <button type="button" class="btn btn-exp" onclick="syncTabToSheet('expenses')">Simpan ke Google Sheet</button>
+      <button type="button" class="btn btn-clay" onclick="bukaPopupExp(null)">+ Tambah Pengeluaran</button>
+      <button type="button" class="btn btn-stone" id="btn_edit_exp" onclick="editExpTerpilih()" disabled>Edit Baris</button>
+      <button type="button" class="btn btn-mocha" id="btn_del_exp" onclick="hapusExpTerpilih()" disabled>Hapus Baris</button>
+    </div>
+
+    <div class="toolbar-row">
+      <div class="toolbar-left">
+        <label for="filter_exp_cat" style="margin:0;">Kategori:</label>
+        <select id="filter_exp_cat" class="select-compact" onchange="onExpFilterChange()">
+          <option value="ALL">Semua</option>
+          <option value="Oleh2">Oleh2</option>
+          <option value="Pengeluaran">Pengeluaran</option>
+        </select>
+        <span class="num-badge" id="exp_day_count_badge">0 Hari</span>
+      </div>
+      <span class="note" id="info_exp_baris">Klik baris untuk edit/hapus</span>
+    </div>
+
+    <div class="day-blocks" id="exp_day_blocks"></div>
+
+    <div class="summary-box summary-exp" style="margin-top:16px;">
+      <div style="font-size:12px; font-weight:700; color:var(--clotted-cream);">RINGKASAN EXPENSES (AUTO)</div>
+      <div class="summary-grid">
+        <div class="sum-item"><label>TOTAL OLEH2</label><div class="sum-val" id="sum_exp_oleh2">Rp 0</div></div>
+        <div class="sum-item"><label>TOTAL PENGELUARAN</label><div class="sum-val" id="sum_exp_lain">Rp 0</div></div>
+        <div class="sum-item"><label>JUMLAH ITEM</label><div class="sum-val" id="sum_exp_count">0 item</div></div>
+      </div>
+      <div class="total-rp"><span>TOTAL EXPENSES:</span><div class="total-rp-val" id="sum_exp_total">Rp 0</div></div>
+    </div>
+  </div>
+
+  <!-- TAB 5: LIST PACKING -->
+  <div class="page" id="page-4">
+    <div class="header-box header-pack">
+      <div class="badge">ROAD TRIP • SHEET PACKING</div>
+      <h1>List Packing</h1>
+      <p>Disusun ke bawah per orang (<strong>Mama</strong>, <strong>Papa</strong>, <strong>William</strong>, <strong>Bersama</strong>) dengan filter, progress bar &amp; Proper Case otomatis.</p>
+    </div>
+
+    <div class="tab-actions">
+      <button type="button" class="btn btn-sand" onclick="muatDariSheet(true)">Muat dari Google Sheet</button>
+      <button type="button" class="btn btn-sage" onclick="syncTabToSheet('packing')">Simpan ke Google Sheet</button>
+      <button type="button" class="btn btn-clay" onclick="bukaPopupPack(null)">+ Tambah Item Packing</button>
+      <button type="button" class="btn btn-stone" id="btn_edit_pack" onclick="editPackTerpilih()" disabled>Edit Item</button>
+      <button type="button" class="btn btn-mocha" id="btn_del_pack" onclick="hapusPackTerpilih()" disabled>Hapus Item</button>
+    </div>
+
+    <div class="section">
+      <div class="sec-title bg-pack">
+        <span>ARSIP PACKING (STACK + FILTER + PROGRESS)</span>
+        <span class="num-badge" id="pack_progress_badge">0 / 0 Tercentang</span>
+      </div>
+      <div class="sec-body">
+        <div class="pack-filters" id="pack_filters">
+          <button type="button" class="pack-chip active" data-filter="ALL" onclick="setPackFilter('ALL')">Semua</button>
+          <button type="button" class="pack-chip" data-filter="UNCHECKED" onclick="setPackFilter('UNCHECKED')">Belum Dicek</button>
+          <button type="button" class="pack-chip" data-filter="Mama" onclick="setPackFilter('Mama')">Mama</button>
+          <button type="button" class="pack-chip" data-filter="Papa" onclick="setPackFilter('Papa')">Papa</button>
+          <button type="button" class="pack-chip" data-filter="William" onclick="setPackFilter('William')">William</button>
+          <button type="button" class="pack-chip" data-filter="Bersama" onclick="setPackFilter('Bersama')">Bersama</button>
+        </div>
+        <div class="pack-stack" id="pack_stack_list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL BBM -->
+<div class="modal-backdrop" id="modal_bbm" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h2 id="modal_bbm_title">Kalkulator Perkiraan Isi Bensin</h2>
+      <button type="button" class="modal-close" onclick="tutupPopupBBM()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="grid-2">
+        <div><label>KENDARAAN</label><select id="pop_kendaraan" onchange="onPopupVehicleChange()"><option value="Veloz">Veloz</option><option value="Visto">Visto</option></select></div>
+        <div>
+          <label>TANGGAL PENGISIAN</label>
+          <div class="date-field-wrap">
+            <input type="hidden" id="pop_tgl">
+            <button type="button" class="date-picker-btn" id="btn_tgl_bbm" onclick="toggleCalendar('bbm', event)">
+              <span id="lbl_tgl_bbm">DD/MM/YY</span><span>📅</span>
+            </button>
+            <div class="cal-popover" id="cal_bbm"></div>
+          </div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div><label>JENIS BBM</label><select id="pop_jenis_bbm" onchange="onJenisBBMChange()"><option value="Pertalite (RON 92)">Pertalite (RON 92)</option><option value="Lainnya (isi)">Lainnya (isi)</option></select></div>
+        <div><label>HARGA PER LITER (RP)</label><input type="text" id="pop_harga_liter" value="10.000" inputmode="numeric" oninput="formatRibuan(this); hitungPopup();"></div>
+      </div>
+      <div class="grid-2">
+        <div><label>KM ODOMETER TERAKHIR ISI</label><input type="text" id="pop_odo_awal" inputmode="numeric" oninput="formatRibuan(this); hitungPopup();"></div>
+        <div><label>KM ODOMETER SAAT INI</label><input type="text" id="pop_odo_akhir" inputmode="numeric" oninput="formatRibuan(this); hitungPopup();"></div>
+      </div>
+      <div class="grid-2">
+        <div><label>RASIO KONSUMSI (KM/L)</label><input type="text" id="pop_rasio" value="10" inputmode="decimal" oninput="hitungPopup();"></div>
+        <div><label>JARAK TEMPUH (KM)</label><div class="readonly-box" id="pop_out_jarak">0 km</div></div>
+      </div>
+      <div class="grid-2">
+        <div><label>PERKIRAAN ISI (LITER)</label><div class="readonly-box" id="pop_out_liter">0,0 Liter</div></div>
+        <div><label>PERKIRAAN BIAYA [PANDUAN]</label><div class="readonly-box readonly-accent" id="pop_out_perkiraan_biaya">Rp 0</div></div>
+      </div>
+      <div class="grid-2">
+        <div><label>TOTAL BAYAR (RP) [DISIMPAN]</label><input type="text" id="pop_total_bayar" inputmode="numeric" oninput="formatRibuan(this); hitungPopup();"></div>
+        <div><label>ESTIMASI KM/L AKTUAL</label><div class="readonly-box" id="pop_out_kml">0,0 km/L</div></div>
+      </div>
+      <div class="dur-bar"><span>Biaya per Jarak (Rp/km):</span><strong id="pop_out_rp_km">Rp 0/km</strong></div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-sand" onclick="tutupPopupBBM()">Batal</button>
+      <button type="button" class="btn btn-mocha" id="btn_save_popup" onclick="simpanDariPopup()">Simpan &amp; Jadikan Odo Terakhir</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PENGELUARAN -->
+<div class="modal-backdrop" id="modal_exp" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-header header-exp">
+      <h2 id="modal_exp_title">Tambah Pengeluaran</h2>
+      <button type="button" class="modal-close" onclick="tutupPopupExp()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="grid-2">
+        <div><label>KATEGORI</label><select id="exp_kategori"><option value="Oleh2">Oleh2</option><option value="Pengeluaran">Pengeluaran</option></select></div>
+        <div>
+          <label>TANGGAL</label>
+          <div class="date-field-wrap">
+            <input type="hidden" id="exp_tgl">
+            <button type="button" class="date-picker-btn" id="btn_tgl_exp" onclick="toggleCalendar('exp', event)">
+              <span id="lbl_tgl_exp">DD/MM/YY</span><span>📅</span>
+            </button>
+            <div class="cal-popover" id="cal_exp"></div>
+          </div>
+        </div>
+      </div>
+      <div><label>KETERANGAN APA YANG DIBELI</label><input type="text" id="exp_ket" placeholder="Contoh: Pie Susu, Makan Siang"></div>
+      <div><label>JUMLAH (BISA FORMULA, MIS. =85000*3*1.1)</label><input type="text" id="exp_jumlah" placeholder="Contoh: =85000*3*1.1 atau 120.000" oninput="previewExpFormula()"></div>
+      <div class="dur-bar"><span>Hasil Hitung:</span><strong id="exp_preview_val">Rp 0</strong></div>
+      <p class="note" id="exp_formula_hint">Jika diawali tanda "=", akan diarsipkan sebagai formula di sheet Expenses.</p>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-sand" onclick="tutupPopupExp()">Batal</button>
+      <button type="button" class="btn btn-exp" id="btn_save_exp" onclick="simpanExpDariPopup()">Simpan Pengeluaran</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PACKING -->
+<div class="modal-backdrop" id="modal_pack" role="dialog" aria-modal="true">
+  <div class="modal-card">
+    <div class="modal-header header-pack">
+      <h2 id="modal_pack_title">Tambah Item Packing</h2>
+      <button type="button" class="modal-close" onclick="tutupPopupPack()">✕</button>
+    </div>
+    <div class="modal-body">
+      <div>
+        <label>KOLOM / PEMILIK</label>
+        <select id="pack_owner">
+          <option value="Mama">Mama</option>
+          <option value="Papa">Papa</option>
+          <option value="William">William</option>
+          <option value="Bersama">Bersama</option>
+        </select>
+      </div>
+      <div>
+        <label>ITEM PACKING (AUTO PROPER CASE)</label>
+        <input type="text" id="pack_item" placeholder="Contoh: Powerbank, Baju Renang, Obat Anak" onblur="formatProperInput(this)">
+      </div>
+      <div>
+        <label>CATATAN (AUTO PROPER CASE, OPSIONAL)</label>
+        <input type="text" id="pack_catatan" placeholder="Contoh: Tas kabin / koper besar" onblur="formatProperInput(this)">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-sand" onclick="tutupPopupPack()">Batal</button>
+      <button type="button" class="btn btn-sage" id="btn_save_pack" onclick="simpanPackDariPopup()">Simpan Item</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbzOlgf82UmDTE7i_1l9spAD3G87oHj3dzNUsPar01kFSJ6uhhYm0Fj4MYzgha7XhKCZ/exec';
+  const LOGS_STORAGE_KEY = 'roadtrip_bbm_logs_v20';
+  const STATE_STORAGE_KEY = 'roadtrip_state_v20';
+  const EXP_STORAGE_KEY = 'roadtrip_expenses_v20';
+  const PACK_STORAGE_KEY = 'roadtrip_packing_v20';
+  const LAST_DATE_STORAGE_KEY = 'roadtrip_last_popup_dates_v20';
+  const DAY_BLOCK_COLORS = ['#9E624E', '#6D7A62', '#526778', '#8C5846', '#67503C'];
+  const PACK_OWNERS = ['Mama', 'Papa', 'William', 'Bersama'];
+  const ID_SHORT_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agt', 'Sep', 'Okt', 'Nov', 'Des'];
+
+  const CHECKLIST_ROWS_6_14 = [
+    { row: 6,  item: "Cabut kulkas, TV & elektronik",          catatan: "Sisakan lampu teras otomatis" },
+    { row: 7,  item: "Tutup keran utama air PDAM",             catatan: "Cegah pipa bocor saat kosong" },
+    { row: 8,  item: "Lepas regulator tabung gas LPG",          catatan: "Pastikan kompor dalam posisi mati" },
+    { row: 9,  item: "Buang sampah basah & sisa makanan",       catatan: "Hindari bau & serangga di dapur" },
+    { row: 10, item: "Kunci semua pintu, jendela & pagar",      catatan: "Cek gembok garasi & pintu belakang" },
+    { row: 11, item: "Titip pesan ke tetangga / satpam",        catatan: "Tinggalkan nomor kontak darurat" },
+    { row: 12, item: "Cek ban, oli, air radiator & wiper",      catatan: "Pastikan kondisi mobil siap jalan" },
+    { row: 13, item: "Siapkan surat rumah & STNK/SIM",          catatan: "Simpan dokumen penting di tempat aman" },
+    { row: 14, item: "Pastikan token/saldo listrik aman",       catatan: "Cukup untuk lampu & CCTV 2 minggu" }
+  ];
+
+  document.getElementById('list_rumah').innerHTML = CHECKLIST_ROWS_6_14.map(it => `
+    <div class="chk-row" id="chk_wrap_${it.row}">
+      <input type="checkbox" id="chk_row_${it.row}" data-row="${it.row}" onchange="toggleChecklistStyle(${it.row}); saveLocalState(true); scheduleAutoSync();">
+      <div class="chk-text"><strong>${it.item}</strong><small>${it.catatan}</small></div>
+    </div>
+  `).join('');
+
+  let syncMeta = { state: 'draft', lastSyncedAt: null };
+  let durationArchive = {};
+  let expenses = loadExpenses();
+  let selectedExpIdx = null, editingExpIdx = null, deleteExpArmed = false;
+  let packingItems = loadPacking();
+  let selectedPackIdx = null, editingPackIdx = null, deletePackArmed = false;
+  let packFilter = 'ALL';
+  let packCollapsed = { Mama: false, Papa: false, William: false, Bersama: false };
+  let fuelLogs = loadLogs();
+  let selectedIndex = null, editingIndex = null, deleteArmed = false;
+  let autoSyncTimer = null;
+
+  const CAL_TARGETS = {
+    bbm:      { inputId: 'pop_tgl',       labelId: 'lbl_tgl_bbm',    popId: 'cal_bbm',      onPick: null },
+    exp:      { inputId: 'exp_tgl',       labelId: 'lbl_tgl_exp',    popId: 'cal_exp',      onPick: null },
+    dur_pergi:{ inputId: 'tgl_pergi',     labelId: 'lbl_dur_pergi',  popId: 'cal_dur_pergi',onPick: () => { saveLocalState(true); scheduleAutoSync(); } },
+    dur_h1:   { inputId: 'tgl_pulang_h1', labelId: 'lbl_dur_h1',     popId: 'cal_dur_h1',   onPick: () => { saveLocalState(true); scheduleAutoSync(); } },
+    dur_h2:   { inputId: 'tgl_pulang_h2', labelId: 'lbl_dur_h2',     popId: 'cal_dur_h2',   onPick: () => { saveLocalState(true); scheduleAutoSync(); } }
+  };
+
+  const calState = {};
+  Object.keys(CAL_TARGETS).forEach(k => { calState[k] = { open: false, viewYear: 2027, viewMonth: 2 }; });
+
+  function toProperCase(str) {
+    const raw = String(str || '').trim().replace(/\s+/g, ' ');
+    if (!raw) return '';
+    return raw.replace(/(\([^)]*\))|([^\s()]+)/g, (match, paren, word) => {
+      if (paren) return paren;
+      return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
+    });
+  }
+  function formatProperInput(el) { if (el) el.value = toProperCase(el.value); }
+
+  function loadExpenses() { try { const r = JSON.parse(localStorage.getItem(EXP_STORAGE_KEY) || 'null'); return Array.isArray(r) ? r : []; } catch (e) { return []; } }
+  function saveExpensesLocal() { try { localStorage.setItem(EXP_STORAGE_KEY, JSON.stringify(expenses)); } catch (e) {} }
+  function loadPacking() {
+    try {
+      const r = JSON.parse(localStorage.getItem(PACK_STORAGE_KEY) || 'null');
+      return Array.isArray(r) ? r.map(p => ({ ...p, item: toProperCase(p.item), catatan: toProperCase(p.catatan) })) : [];
+    } catch (e) { return []; }
+  }
+  function savePackingLocal() { try { localStorage.setItem(PACK_STORAGE_KEY, JSON.stringify(packingItems)); } catch (e) {} }
+  function loadLogs() { try { const r = JSON.parse(localStorage.getItem(LOGS_STORAGE_KEY) || 'null'); return (r && r.Veloz && r.Visto) ? r : { Veloz: [], Visto: [] }; } catch (e) { return { Veloz: [], Visto: [] }; } }
+  function saveLogsLocal() { try { localStorage.setItem(LOGS_STORAGE_KEY, JSON.stringify(fuelLogs)); } catch (e) {} }
+
+  function loadLastPopupDates() {
+    try {
+      const r = JSON.parse(localStorage.getItem(LAST_DATE_STORAGE_KEY) || 'null');
+      return (r && typeof r === 'object') ? { bbm: r.bbm || '', exp: r.exp || '' } : { bbm: '', exp: '' };
+    } catch (e) { return { bbm: '', exp: '' }; }
+  }
+  function saveLastPopupDate(target, ddmmyy) {
+    if (!parseDDMMYY(ddmmyy)) return;
+    const cur = loadLastPopupDates();
+    cur[target] = ddmmyy;
+    try { localStorage.setItem(LAST_DATE_STORAGE_KEY, JSON.stringify(cur)); } catch (e) {}
+  }
+  function getDefaultPopupDate(target) {
+    const last = loadLastPopupDates()[target];
+    return (last && parseDDMMYY(last)) ? last : toDDMMYY(new Date());
+  }
+
+  function parseDDMMYY(str) {
+    const m = String(str || '').trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{2})$/);
+    if (!m) return null;
+    const day = Number(m[1]), month = Number(m[2]) - 1, year = 2000 + Number(m[3]);
+    const d = new Date(year, month, day);
+    return (d.getFullYear() === year && d.getMonth() === month && d.getDate() === day) ? d : null;
+  }
+  function parseAnyDate(str) {
+    const s = String(str || '').trim();
+    const dmy = parseDDMMYY(s);
+    if (dmy) return dmy;
+    const longMatch = s.match(/^(\d{1,2})\s+(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agt|Sep|Okt|Nov|Des)\s+(\d{4})$/i);
+    if (longMatch) {
+      const day = Number(longMatch[1]);
+      const month = ID_SHORT_MONTHS.findIndex(m => m.toLowerCase() === longMatch[2].toLowerCase());
+      const year = Number(longMatch[3]);
+      const d = new Date(year, month, day);
+      return (month >= 0 && d.getFullYear() === year && d.getMonth() === month && d.getDate() === day) ? d : null;
+    }
+    return null;
+  }
+  function toDDMMYY(dateObj) {
+    const p = n => String(n).padStart(2, '0');
+    return `${p(dateObj.getDate())}/${p(dateObj.getMonth() + 1)}/${String(dateObj.getFullYear()).slice(-2)}`;
+  }
+  function toLongDateID(dateObj) {
+    return `${dateObj.getDate()} ${ID_SHORT_MONTHS[dateObj.getMonth()]} ${dateObj.getFullYear()}`;
+  }
+  function setCalendarValue(target, valueStr) {
+    const cfg = CAL_TARGETS[target];
+    if (!cfg) return;
+    const inputEl = document.getElementById(cfg.inputId);
+    const labelEl = document.getElementById(cfg.labelId);
+    const parsed = parseAnyDate(valueStr);
+    const isDur = target.startsWith('dur_');
+
+    if (parsed) {
+      inputEl.value = toDDMMYY(parsed);
+      labelEl.innerText = isDur ? toLongDateID(parsed) : toDDMMYY(parsed);
+      calState[target].viewYear = parsed.getFullYear();
+      calState[target].viewMonth = parsed.getMonth();
+    } else {
+      const now = new Date();
+      inputEl.value = toDDMMYY(now);
+      labelEl.innerText = isDur ? toLongDateID(now) : toDDMMYY(now);
+      calState[target].viewYear = now.getFullYear();
+      calState[target].viewMonth = now.getMonth();
+    }
+  }
+  function closeAllCalendars() {
+    Object.keys(CAL_TARGETS).forEach(k => {
+      calState[k].open = false;
+      const el = document.getElementById(CAL_TARGETS[k].popId);
+      if (el) el.classList.remove('open');
+    });
+  }
+  function toggleCalendar(target, ev) {
+    ev.stopPropagation();
+    const wasOpen = calState[target].open;
+    closeAllCalendars();
+    if (!wasOpen) {
+      const cfg = CAL_TARGETS[target];
+      setCalendarValue(target, document.getElementById(cfg.inputId).value);
+      calState[target].open = true;
+      renderCalendar(target);
+      document.getElementById(cfg.popId).classList.add('open');
+    }
+  }
+  function shiftCalMonth(target, delta, ev) {
+    ev.stopPropagation();
+    const st = calState[target], d = new Date(st.viewYear, st.viewMonth + delta, 1);
+    st.viewYear = d.getFullYear(); st.viewMonth = d.getMonth(); renderCalendar(target);
+  }
+  function pickCalDate(target, y, m, day, ev) {
+    ev.stopPropagation();
+    setCalendarValue(target, toDDMMYY(new Date(y, m, day)));
+    const cb = CAL_TARGETS[target].onPick;
+    closeAllCalendars();
+    if (cb) cb();
+  }
+  function pickCalToday(target, ev) {
+    ev.stopPropagation();
+    setCalendarValue(target, toDDMMYY(new Date()));
+    const cb = CAL_TARGETS[target].onPick;
+    closeAllCalendars();
+    if (cb) cb();
+  }
+  function renderCalendar(target) {
+    const st = calState[target], cfg = CAL_TARGETS[target];
+    const selected = parseAnyDate(document.getElementById(cfg.inputId).value);
+    const monthNames = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const dows = ['S','M','T','W','T','F','S'];
+    const firstDay = new Date(st.viewYear, st.viewMonth, 1).getDay();
+    const daysInMonth = new Date(st.viewYear, st.viewMonth + 1, 0).getDate();
+    const prevMonthDays = new Date(st.viewYear, st.viewMonth, 0).getDate();
+
+    let cells = dows.map(d => `<div class="cal-dow">${d}</div>`).join('');
+    for (let i = firstDay - 1; i >= 0; i--) cells += `<button type="button" class="cal-day muted" disabled>${prevMonthDays - i}</button>`;
+    for (let day = 1; day <= daysInMonth; day++) {
+      const isSel = selected && selected.getFullYear() === st.viewYear && selected.getMonth() === st.viewMonth && selected.getDate() === day;
+      cells += `<button type="button" class="cal-day ${isSel ? 'selected' : ''}" onclick="pickCalDate('${target}',${st.viewYear},${st.viewMonth},${day},event)">${day}</button>`;
+    }
+    const trailing = (7 - ((firstDay + daysInMonth) % 7)) % 7;
+    for (let day = 1; day <= trailing; day++) cells += `<button type="button" class="cal-day muted" disabled>${day}</button>`;
+
+    document.getElementById(cfg.popId).innerHTML = `
+      <div class="cal-head">
+        <span>${monthNames[st.viewMonth]} ${st.viewYear}</span>
+        <div style="display:flex;gap:4px;">
+          <button type="button" class="cal-nav" onclick="shiftCalMonth('${target}',-1,event)">‹</button>
+          <button type="button" class="cal-nav" onclick="shiftCalMonth('${target}',1,event)">›</button>
+        </div>
+      </div>
+      <div class="cal-grid">${cells}</div>
+      <div class="cal-foot"><button type="button" class="cal-today" onclick="pickCalToday('${target}',event)">Today</button></div>
+    `;
+  }
+  document.addEventListener('click', closeAllCalendars);
+
+  function showStatus(msg) {
+    const sb = document.getElementById('status_bar');
+    sb.innerText = msg; sb.style.display = 'block';
+    clearTimeout(window._stTimer);
+    window._stTimer = setTimeout(() => { sb.style.display = 'none'; }, 4000);
+  }
+  function renderSyncPill() {
+    const pill = document.getElementById('sync_pill'), txt = document.getElementById('sync_pill_text');
+    pill.classList.remove('synced', 'error');
+    const t = syncMeta.lastSyncedAt ? new Date(syncMeta.lastSyncedAt).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) : null;
+    if (syncMeta.state === 'synced') { pill.classList.add('synced'); txt.innerText = `Tersinkron • ${t || '-'}`; }
+    else if (syncMeta.state === 'error') { pill.classList.add('error'); txt.innerText = `Gagal sync • Draft lokal${t ? ' (' + t + ')' : ''}`; }
+    else txt.innerText = `Draft lokal${t ? ' • last sync ' + t : ' • Belum sync'}`;
+  }
+  function scheduleAutoSync() {
+    if (!document.getElementById('auto_sync_toggle').checked || !SHEET_API_URL) return;
+    clearTimeout(autoSyncTimer);
+    autoSyncTimer = setTimeout(() => syncAllToSheets(true), 900);
+  }
+  function toggleChecklistStyle(rowNum) {
+    const cb = document.getElementById(`chk_row_${rowNum}`), wrap = document.getElementById(`chk_wrap_${rowNum}`);
+    if (cb && wrap) wrap.classList.toggle('is-checked', cb.checked);
+  }
+
+  function getDurationState() {
+    return {
+      year: trip_year.value.trim() || '2027',
+      tgl_pergi: tgl_pergi.value.trim(),
+      tgl_pulang_h1: tgl_pulang_h1.value.trim(),
+      tgl_pulang_h2: tgl_pulang_h2.value.trim(),
+      p1: p1.value.trim(), p2: p2.value.trim(), p3: p3.value.trim(), p4: p4.value.trim(),
+      b1: b1.value.trim(), b2: b2.value.trim(), b3: b3.value.trim(), b4: b4.value.trim(),
+      b5: b5.value.trim(), b6: b6.value.trim()
+    };
+  }
+  function applyDurationState(d) {
+    if (!d) return;
+    if (d.year && document.activeElement?.id !== 'trip_year') trip_year.value = d.year;
+    if (d.tgl_pergi) setCalendarValue('dur_pergi', d.tgl_pergi);
+    if (d.tgl_pulang_h1) setCalendarValue('dur_h1', d.tgl_pulang_h1);
+    if (d.tgl_pulang_h2) setCalendarValue('dur_h2', d.tgl_pulang_h2);
+    ['p1','p2','p3','p4','b1','b2','b3','b4','b5','b6'].forEach(k => {
+      if (d[k] !== undefined && window[k]) window[k].value = d[k];
+    });
+    hitungDurasiAll();
+  }
+  function saveLocalState(markDirty = false) {
+    try {
+      if (markDirty) syncMeta.state = 'draft';
+      const yr = trip_year.value.trim() || '2027';
+      durationArchive[yr] = getDurationState();
+      localStorage.setItem(STATE_STORAGE_KEY, JSON.stringify({
+        checklist: CHECKLIST_ROWS_6_14.map(it => ({ row: it.row, checked: document.getElementById(`chk_row_${it.row}`).checked })),
+        meters: { kwh_awal: kwh_awal.value, kwh_akhir: kwh_akhir.value, pdam_awal: pdam_awal.value, pdam_akhir: pdam_akhir.value },
+        duration: getDurationState(),
+        durationArchive,
+        syncMeta
+      }));
+      renderSyncPill();
+    } catch (e) {}
+  }
+  function loadLocalState() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(STATE_STORAGE_KEY) || 'null');
+      if (!raw) return;
+      (raw.checklist || []).forEach(c => { const cb = document.getElementById(`chk_row_${c.row}`); if (cb) { cb.checked = Boolean(c.checked); toggleChecklistStyle(c.row); } });
+      if (raw.meters) { kwh_awal.value = raw.meters.kwh_awal || ''; kwh_akhir.value = raw.meters.kwh_akhir || ''; pdam_awal.value = raw.meters.pdam_awal || ''; pdam_akhir.value = raw.meters.pdam_akhir || ''; }
+      if (raw.durationArchive) durationArchive = raw.durationArchive;
+      if (raw.duration) applyDurationState(raw.duration);
+      if (raw.syncMeta) syncMeta = { ...syncMeta, ...raw.syncMeta };
+    } catch (e) {}
+    renderSyncPill();
+  }
+
+  function formatRibuan(el) { const r = el.value.replace(/\D/g, ''); el.value = r.replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+  function parseRibuan(s) { return s ? parseFloat(String(s).replace(/\./g, '').replace(',', '.')) || 0 : 0; }
+  function formatAngka(n, d = 0) { return (Number(n) || 0).toLocaleString('id-ID', { minimumFractionDigits: d, maximumFractionDigits: d }); }
+  function formatJam(el) { let v = el.value.replace(/\D/g, '').slice(0, 4); el.value = v.length >= 3 ? `${v.slice(0,2)}:${v.slice(2)}` : v; }
+  function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m])); }
+  function bukaTab(idx) {
+    document.querySelectorAll('.tab').forEach((t, i) => t.classList.toggle('active', i === idx));
+    document.querySelectorAll('.page').forEach((p, i) => p.classList.toggle('active', i === idx));
+  }
+
+  /* BBM */
+  function onFilterChange() { selectedIndex = null; deleteArmed = false; resetDeleteButton(); renderLogBBM(); }
+  function resetDeleteButton() { const b = document.getElementById('btn_del_row'); b.innerText = 'Hapus Baris'; b.classList.remove('btn-clay'); b.classList.add('btn-mocha'); }
+  function getLastOdo(k) { const list = fuelLogs[k] || []; for (let i = list.length - 1; i >= 0; i--) if (Number(list[i].odoAkhir) > 0) return Number(list[i].odoAkhir); return 0; }
+  function onJenisBBMChange() { const j = pop_jenis_bbm.value; if (j === 'Pertalite (RON 92)') { pop_harga_liter.value = '10.000'; pop_harga_liter.readOnly = true; } else pop_harga_liter.readOnly = false; hitungPopup(); }
+  function onPopupVehicleChange() { if (editingIndex !== null) return; const last = getLastOdo(pop_kendaraan.value); pop_odo_awal.value = last ? formatAngka(last) : ''; pop_odo_akhir.value = ''; hitungPopup(); }
+  function bukaPopupBBM(editIdx = null) {
+    editingIndex = editIdx; closeAllCalendars();
+    const k = filter_kendaraan.value || 'Veloz';
+    if (editIdx !== null && (fuelLogs[k] || [])[editIdx]) {
+      const r = fuelLogs[k][editIdx];
+      modal_bbm_title.innerText = `Edit Baris #${editIdx + 1} (${k})`;
+      pop_kendaraan.value = k; setCalendarValue('bbm', r.tgl || getDefaultPopupDate('bbm'));
+      pop_jenis_bbm.value = r.jenisBBM || 'Pertalite (RON 92)';
+      pop_harga_liter.value = formatAngka(r.harga || 10000); pop_odo_awal.value = formatAngka(r.odoAwal || 0);
+      pop_odo_akhir.value = formatAngka(r.odoAkhir || 0); pop_total_bayar.value = formatAngka(r.totalBayar || 0);
+    } else {
+      modal_bbm_title.innerText = 'Kalkulator Perkiraan Isi Bensin';
+      pop_kendaraan.value = k; setCalendarValue('bbm', getDefaultPopupDate('bbm'));
+      pop_total_bayar.value = ''; onJenisBBMChange(); onPopupVehicleChange();
+    }
+    hitungPopup(); modal_bbm.classList.add('open');
+  }
+  function tutupPopupBBM() { editingIndex = null; closeAllCalendars(); modal_bbm.classList.remove('open'); }
+  function hitungPopup() {
+    const rasio = parseFloat(pop_rasio.value.replace(',', '.')) || 10, harga = parseRibuan(pop_harga_liter.value) || 0;
+    const awal = parseRibuan(pop_odo_awal.value), akhir = parseRibuan(pop_odo_akhir.value), bayar = parseRibuan(pop_total_bayar.value);
+    const jarak = akhir > awal ? akhir - awal : 0, lit = rasio > 0 ? jarak / rasio : 0;
+    pop_out_jarak.innerText = formatAngka(jarak) + ' km';
+    pop_out_liter.innerText = formatAngka(lit, 1) + ' Liter';
+    pop_out_perkiraan_biaya.innerText = 'Rp ' + formatAngka(Math.round(lit * harga));
+    pop_out_rp_km.innerText = 'Rp ' + formatAngka(jarak > 0 && bayar > 0 ? Math.round(bayar / jarak) : 0) + '/km';
+    const litAct = harga > 0 && bayar > 0 ? bayar / harga : 0;
+    pop_out_kml.innerText = formatAngka(jarak > 0 && litAct > 0 ? jarak / litAct : 0, 1) + ' km/L';
+  }
+  async function simpanDariPopup() {
+    const k = pop_kendaraan.value, harga = parseRibuan(pop_harga_liter.value) || 10000;
+    const awal = parseRibuan(pop_odo_awal.value), akhir = parseRibuan(pop_odo_akhir.value), bayar = parseRibuan(pop_total_bayar.value);
+    if (!akhir || akhir <= awal || !bayar) { showStatus('Lengkapi Odo Akhir (> Odo Awal) dan Total Bayar.'); return; }
+    const jarak = akhir - awal, tgl = pop_tgl.value.trim() || getDefaultPopupDate('bbm');
+    const entry = { tgl, kendaraan: k, jenisBBM: pop_jenis_bbm.value, harga, odoAwal: awal, odoAkhir: akhir, jarak, totalBayar: bayar, rpPerKm: Math.round(bayar / jarak), kml: Number((jarak / (bayar / harga)).toFixed(2)) };
+    if (!fuelLogs[k]) fuelLogs[k] = [];
+    if (editingIndex !== null) fuelLogs[k][editingIndex] = entry; else fuelLogs[k].push(entry);
+    saveLastPopupDate('bbm', tgl);
+    saveLogsLocal(); saveLocalState(true); filter_kendaraan.value = k; renderLogBBM(); tutupPopupBBM(); scheduleAutoSync();
+  }
+  function pilihBaris(i) { selectedIndex = selectedIndex === i ? null : i; deleteArmed = false; resetDeleteButton(); renderLogBBM(); }
+  function editBarisTerpilih() { if (selectedIndex !== null) bukaPopupBBM(selectedIndex); }
+  async function hapusBarisTerpilih() {
+    if (selectedIndex === null) return;
+    const k = filter_kendaraan.value || 'Veloz', btn = btn_del_row;
+    if (!deleteArmed) { deleteArmed = true; btn.innerText = 'Klik Lagi Hapus'; btn.classList.replace('btn-mocha', 'btn-clay'); return; }
+    fuelLogs[k].splice(selectedIndex, 1); selectedIndex = null; deleteArmed = false; resetDeleteButton();
+    saveLogsLocal(); saveLocalState(true); renderLogBBM(); scheduleAutoSync();
+  }
+  function renderLogBBM() {
+    const k = filter_kendaraan.value || 'Veloz', full = fuelLogs[k] || [], start = Math.max(0, full.length - 14), slice = full.slice(start);
+    tbody_log_bbm.innerHTML = slice.length ? slice.map((r, i) => {
+      const realIdx = start + i, hrg = Number(r.harga) || 10000;
+      const kmlRow = (Number(r.jarak) > 0 && Number(r.totalBayar) > 0) ? (Number(r.jarak) / (Number(r.totalBayar) / hrg)) : 0;
+      return `<tr class="${realIdx === selectedIndex ? 'selected-row' : ''}" onclick="pilihBaris(${realIdx})" style="cursor:pointer;">
+        <td><span class="num-badge">${i + 1}</span></td><td>${escapeHtml(r.tgl || '-')}</td><td>${escapeHtml(r.jenisBBM)}</td>
+        <td>${formatAngka(r.odoAwal)}</td><td>${formatAngka(r.odoAkhir)}</td><td>${formatAngka(r.jarak)} km</td>
+        <td>Rp ${formatAngka(r.totalBayar)}</td><td>Rp ${formatAngka(r.rpPerKm)}</td><td>${formatAngka(kmlRow, 1)}</td></tr>`;
+    }).join('') : `<tr><td colspan="9" style="text-align:center;color:var(--smoky-stone);padding:16px;">Belum ada data ${k}.</td></tr>`;
+    const hasSel = selectedIndex !== null && full[selectedIndex];
+    btn_edit_row.disabled = !hasSel; btn_del_row.disabled = !hasSel;
+    const last = getLastOdo(k);
+    odo_terakhir_badge.innerText = `Odo Terakhir: ${last ? formatAngka(last) + ' km' : '-'}`;
+    info_jumlah_baris.innerText = hasSel ? `Baris #${selectedIndex + 1} dipilih` : 'Klik baris untuk edit/hapus';
+    const km = slice.reduce((a, b) => a + (Number(b.jarak) || 0), 0);
+    const rp = slice.reduce((a, b) => a + (Number(b.totalBayar) || 0), 0);
+    const totalLit = slice.reduce((a, b) => { const rpRow = Number(b.totalBayar) || 0, hrgRow = Number(b.harga) || 10000; return a + (rpRow > 0 && hrgRow > 0 ? rpRow / hrgRow : 0); }, 0);
+    sum_km.innerText = formatAngka(km) + ' km';
+    sum_rp_km.innerText = 'Rp ' + formatAngka(km ? Math.round(rp / km) : 0) + '/km';
+    sum_kml.innerText = formatAngka(totalLit > 0 ? km / totalLit : 0, 1) + ' km/L';
+    sum_rp.innerText = 'Rp ' + formatAngka(rp);
+  }
+
+  /* Meteran & Durasi */
+  function hitungMeteran() {
+    const k1 = parseRibuan(kwh_awal.value), k2 = parseRibuan(kwh_akhir.value);
+    selisih_kwh.innerText = (k2 >= k1 && k2 > 0) ? (k2 - k1).toFixed(1) + ' kWh' : '0.0 kWh';
+    const p1v = parseRibuan(pdam_awal.value), p2v = parseRibuan(pdam_akhir.value);
+    selisih_pdam.innerText = (p2v >= p1v && p2v > 0) ? (p2v - p1v).toFixed(2) + ' m³' : '0.00 m³';
+  }
+  function selisihMenit(t1, t2, off = 0) {
+    if (!t1 || !t2 || t1.length < 5 || t2.length < 5) return null;
+    const [h1, m1] = t1.split(':').map(Number), [h2, m2] = t2.split(':').map(Number);
+    let d = (h2 + off) * 60 + m2 - (h1 * 60 + m1); if (d < 0) d += 1440; return d;
+  }
+  function fmtDur(m) { return (m === null || m < 0) ? '0 jam 0 mnt' : `${Math.floor(m / 60)} jam ${m % 60} mnt`; }
+  function hitungDurasiAll() {
+    const p12 = selisihMenit(p1.value, p2.value, 0), p23 = selisihMenit(p2.value, p3.value, -1), p34 = selisihMenit(p3.value, p4.value, 0);
+    dur_p12.innerText = fmtDur(p12); dur_p23.innerText = fmtDur(p23); dur_p34.innerText = fmtDur(p34);
+    dur_pergi_tot.innerText = fmtDur((p12 || 0) + (p23 || 0) + (p34 || 0));
+    const b12 = selisihMenit(b1.value, b2.value, 0), b23 = selisihMenit(b2.value, b3.value, 1), b34 = selisihMenit(b3.value, b4.value, 0);
+    dur_b12.innerText = fmtDur(b12); dur_b23.innerText = fmtDur(b23); dur_b34.innerText = fmtDur(b34);
+    const h1 = (b12 || 0) + (b23 || 0) + (b34 || 0); dur_pulang_h1.innerText = fmtDur(h1);
+    const b56 = selisihMenit(b5.value, b6.value, 0); dur_pulang_h2.innerText = fmtDur(b56);
+    dur_pulang_tot.innerText = fmtDur(h1 + (b56 || 0));
+  }
+  function onYearChanged() { const yr = trip_year.value.trim() || '2027'; if (durationArchive[yr]) applyDurationState(durationArchive[yr]); }
+  function muatUlangDurasi() { loadLocalState(); onYearChanged(); muatDariSheet(true); }
+  async function resetDurasi() {
+    const yr = Number(trip_year.value.trim() || '2027');
+    delete durationArchive[String(yr)];
+    ['p1','p2','p3','p4','b1','b2','b3','b4','b5','b6'].forEach(id => window[id].value = '');
+    hitungDurasiAll(); saveLocalState(true);
+    if (SHEET_API_URL) {
+      await fetch(SHEET_API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ resetDuration: { year: yr } }) });
+      showStatus(`Durasi ${yr} direset.`);
+    }
+  }
+  function applyDurationFromSheet(ds) {
+    if (!ds || !ds.years) return;
+    const pick = s => { const m = String(s || '').match(/(\d{1,2}:\d{2})/); return m ? m[1].padStart(5, '0') : ''; };
+    Object.entries(ds.years).forEach(([yr, e]) => {
+      const prev = durationArchive[yr] || {};
+      durationArchive[yr] = {
+        year: yr,
+        tgl_pergi: e.travelDate || prev.tgl_pergi || '',
+        tgl_pulang_h1: e.returnDate1 || prev.tgl_pulang_h1 || '',
+        tgl_pulang_h2: e.returnDate2 || prev.tgl_pulang_h2 || '',
+        p1: pick(e.outbound?.depart), p2: pick(e.outbound?.portArr), p3: pick(e.outbound?.ferryFin), p4: pick(e.outbound?.destArr),
+        b1: pick(e.return1?.depart), b2: pick(e.return1?.portArr), b3: pick(e.return1?.ferryFin), b4: pick(e.return1?.destArr),
+        b5: pick(e.return2?.depart), b6: pick(e.return2?.destArr)
+      };
+    });
+    onYearChanged();
+  }
+
+  /* Expenses */
+  function normalizeFormulaBody(expr) {
+    let s = String(expr).replace(/\s+/g, '');
+    s = s.replace(/(^|[+\-*/(])(\d{1,3}(?:\.\d{3})+)(?=[+\-*/)]|$)/g, (_, p, n) => p + n.replace(/\./g, ''));
+    s = s.replace(/(\d),(\d)/g, '$1.$2');
+    return s.replace(/(\d)\.(?=\d{3}(?:\D|$))/g, '$1');
+  }
+  function evalMathExpression(expr) {
+    const clean = normalizeFormulaBody(expr);
+    if (!/^[0-9+\-*/().]+$/.test(clean)) return null;
+    const tokens = clean.match(/(\d+(?:\.\d+)?|[+\-*/()])/g); if (!tokens) return null;
+    const out = [], ops = [], prec = { '+':1,'-':1,'*':2,'/':2 }; let prev = 'start';
+    for (const t of tokens) {
+      if (/^\d+(?:\.\d+)?$/.test(t)) { out.push(parseFloat(t)); prev = 'num'; }
+      else if (t === '(') { ops.push(t); prev = 'lp'; }
+      else if (t === ')') { while (ops.length && ops[ops.length-1] !== '(') out.push(ops.pop()); ops.pop(); prev = 'rp'; }
+      else { if ((t==='-'||t==='+') && (prev==='start'||prev==='op'||prev==='lp')) out.push(0); while (ops.length && ops[ops.length-1]!=='(' && prec[ops[ops.length-1]]>=prec[t]) out.push(ops.pop()); ops.push(t); prev = 'op'; }
+    }
+    while (ops.length) out.push(ops.pop());
+    const st = [];
+    for (const x of out) { if (typeof x === 'number') st.push(x); else { const b = st.pop(), a = st.pop(); st.push(x==='+'?a+b:x==='-'?a-b:x==='*'?a*b:(b?a/b:0)); } }
+    return st.length === 1 && Number.isFinite(st[0]) ? st[0] : null;
+  }
+  function parseJumlahInput(raw) {
+    const t = String(raw || '').trim(); if (!t) return { raw: '', isFormula: false, value: 0, valid: false };
+    if (t.startsWith('=')) { const v = evalMathExpression(t.slice(1)); return { raw: t, isFormula: true, value: v ?? 0, valid: v !== null }; }
+    return { raw: String(parseRibuan(t)), isFormula: false, value: parseRibuan(t), valid: true };
+  }
+  function previewExpFormula() {
+    const p = parseJumlahInput(exp_jumlah.value);
+    exp_preview_val.innerText = p.isFormula && !p.valid ? 'Formula tidak valid' : 'Rp ' + formatAngka(Math.round(p.value));
+    exp_formula_hint.innerText = p.isFormula ? `Akan disimpan sebagai formula di sheet Expenses: ${p.raw}` : 'Jika diawali tanda "=", akan diarsipkan sebagai formula di sheet Expenses.';
+  }
+  function bukaPopupExp(editIdx = null) {
+    editingExpIdx = editIdx; closeAllCalendars();
+    if (editIdx !== null && expenses[editIdx]) {
+      const r = expenses[editIdx];
+      modal_exp_title.innerText = `Edit Pengeluaran #${editIdx + 1}`; exp_kategori.value = r.kategori;
+      setCalendarValue('exp', r.tgl || getDefaultPopupDate('exp'));
+      exp_ket.value = r.keterangan || ''; exp_jumlah.value = r.isFormula ? r.rawJumlah : formatAngka(r.jumlah || 0);
+    } else {
+      modal_exp_title.innerText = 'Tambah Pengeluaran';
+      setCalendarValue('exp', getDefaultPopupDate('exp'));
+      exp_ket.value = ''; exp_jumlah.value = '';
+    }
+    previewExpFormula(); modal_exp.classList.add('open');
+  }
+  function tutupPopupExp() { editingExpIdx = null; closeAllCalendars(); modal_exp.classList.remove('open'); }
+  async function simpanExpDariPopup() {
+    const ket = exp_ket.value.trim(), p = parseJumlahInput(exp_jumlah.value);
+    if (!ket || !p.valid || p.value <= 0) { showStatus('Lengkapi keterangan dan jumlah/formula.'); return; }
+    const tgl = exp_tgl.value.trim() || getDefaultPopupDate('exp');
+    const entry = { kategori: exp_kategori.value, tgl, keterangan: ket, isFormula: p.isFormula, rawJumlah: p.raw, jumlah: Number(p.value.toFixed(2)) };
+    if (editingExpIdx !== null) expenses[editingExpIdx] = entry; else expenses.push(entry);
+    saveLastPopupDate('exp', tgl);
+    saveExpensesLocal(); saveLocalState(true); renderExpenses(); tutupPopupExp(); scheduleAutoSync();
+  }
+  function onExpFilterChange() { selectedExpIdx = null; deleteExpArmed = false; resetExpDeleteButton(); renderExpenses(); }
+  function resetExpDeleteButton() { const b = btn_del_exp; b.innerText = 'Hapus Baris'; b.classList.replace('btn-clay', 'btn-mocha'); }
+  function pilihExp(i) { selectedExpIdx = selectedExpIdx === i ? null : i; deleteExpArmed = false; resetExpDeleteButton(); renderExpenses(); }
+  function editExpTerpilih() { if (selectedExpIdx !== null) bukaPopupExp(selectedExpIdx); }
+  async function hapusExpTerpilih() {
+    if (selectedExpIdx === null) return;
+    if (!deleteExpArmed) { deleteExpArmed = true; btn_del_exp.innerText = 'Klik Lagi Hapus'; btn_del_exp.classList.replace('btn-mocha', 'btn-clay'); return; }
+    expenses.splice(selectedExpIdx, 1); selectedExpIdx = null; deleteExpArmed = false; resetExpDeleteButton();
+    saveExpensesLocal(); saveLocalState(true); renderExpenses(); scheduleAutoSync();
+  }
+  function renderExpenses() {
+    const filter = filter_exp_cat.value || 'ALL', groups = new Map();
+    expenses.forEach((e, idx) => { if (filter !== 'ALL' && e.kategori !== filter) return; const k = (e.tgl || 'Tanpa Tanggal').trim(); if (!groups.has(k)) groups.set(k, []); groups.get(k).push({ e, idx }); });
+    const days = Array.from(groups.entries()); exp_day_count_badge.innerText = `${days.length} Hari`;
+    exp_day_blocks.innerHTML = days.length ? days.map(([day, items], dIdx) => {
+      const sub = items.reduce((a, x) => a + (Number(x.e.jumlah) || 0), 0);
+      return `<div class="day-block"><div class="day-block-header" style="background:${DAY_BLOCK_COLORS[dIdx % DAY_BLOCK_COLORS.length]};"><span>Hari ${dIdx + 1} • ${escapeHtml(day)}</span><span class="day-sub">Subtotal: Rp ${formatAngka(Math.round(sub))}</span></div>
+        <div class="day-block-body" style="overflow-x:auto;"><table><thead><tr><th>#</th><th>Kategori</th><th>Keterangan</th><th>Jumlah</th></tr></thead><tbody>${items.map(({ e, idx }, i) => `<tr class="${idx === selectedExpIdx ? 'selected-exp' : ''}" onclick="pilihExp(${idx})" style="cursor:pointer;"><td><span class="num-badge">${i + 1}</span></td><td><span class="cat-text">${escapeHtml(e.kategori)}</span></td><td>${escapeHtml(e.keterangan)}</td><td><strong>Rp ${formatAngka(Math.round(e.jumlah || 0))}</strong>${e.isFormula ? `<span class="formula-tag">${escapeHtml(e.rawJumlah)}</span>` : ''}</td></tr>`).join('')}</tbody></table></div></div>`;
+    }).join('') : `<div class="section"><div class="sec-body" style="text-align:center;color:var(--smoky-stone);">Belum ada data pengeluaran.</div></div>`;
+    const hasSel = selectedExpIdx !== null && expenses[selectedExpIdx];
+    btn_edit_exp.disabled = !hasSel; btn_del_exp.disabled = !hasSel;
+    info_exp_baris.innerText = hasSel ? `Baris #${selectedExpIdx + 1} dipilih` : 'Klik baris untuk edit/hapus';
+    const o2 = expenses.filter(x => x.kategori === 'Oleh2').reduce((a, b) => a + (Number(b.jumlah) || 0), 0);
+    const ln = expenses.filter(x => x.kategori !== 'Oleh2').reduce((a, b) => a + (Number(b.jumlah) || 0), 0);
+    sum_exp_oleh2.innerText = 'Rp ' + formatAngka(Math.round(o2)); sum_exp_lain.innerText = 'Rp ' + formatAngka(Math.round(ln));
+    sum_exp_count.innerText = `${expenses.length} item`; sum_exp_total.innerText = 'Rp ' + formatAngka(Math.round(o2 + ln));
+  }
+
+  /* Packing */
+  function setPackFilter(filterKey) {
+    packFilter = filterKey;
+    document.querySelectorAll('#pack_filters .pack-chip').forEach(btn => btn.classList.toggle('active', btn.dataset.filter === filterKey));
+    renderPackingStack();
+  }
+  function togglePackCollapse(owner, ev) { if (ev) ev.stopPropagation(); packCollapsed[owner] = !packCollapsed[owner]; renderPackingStack(); }
+  function resetPackDeleteButton() { const b = document.getElementById('btn_del_pack'); b.innerText = 'Hapus Item'; b.classList.remove('btn-clay'); b.classList.add('btn-mocha'); }
+  function bukaPopupPack(editIdx = null) {
+    editingPackIdx = editIdx;
+    if (editIdx !== null && packingItems[editIdx]) {
+      const r = packingItems[editIdx];
+      modal_pack_title.innerText = 'Edit Item Packing';
+      pack_owner.value = PACK_OWNERS.includes(r.owner) ? r.owner : 'Bersama';
+      pack_item.value = toProperCase(r.item || '');
+      pack_catatan.value = toProperCase(r.catatan || '');
+    } else {
+      modal_pack_title.innerText = 'Tambah Item Packing';
+      pack_owner.value = PACK_OWNERS.includes(packFilter) ? packFilter : 'Mama';
+      pack_item.value = ''; pack_catatan.value = '';
+    }
+    modal_pack.classList.add('open');
+  }
+  function tutupPopupPack() { editingPackIdx = null; modal_pack.classList.remove('open'); }
+  function simpanPackDariPopup() {
+    const item = toProperCase(pack_item.value);
+    if (!item) { showStatus('Isi nama item packing.'); return; }
+    const owner = PACK_OWNERS.includes(pack_owner.value) ? pack_owner.value : 'Bersama';
+    const catatan = toProperCase(pack_catatan.value);
+    if (editingPackIdx !== null && packingItems[editingPackIdx]) packingItems[editingPackIdx] = { ...packingItems[editingPackIdx], owner, item, catatan };
+    else packingItems.push({ owner, item, catatan, checked: false });
+    savePackingLocal(); saveLocalState(true); renderPackingStack(); tutupPopupPack(); scheduleAutoSync();
+  }
+  function togglePackCheck(idx, ev) { if (ev) ev.stopPropagation(); if (!packingItems[idx]) return; packingItems[idx].checked = !packingItems[idx].checked; savePackingLocal(); saveLocalState(true); renderPackingStack(); scheduleAutoSync(); }
+  function pilihPack(idx) { selectedPackIdx = selectedPackIdx === idx ? null : idx; deletePackArmed = false; resetPackDeleteButton(); renderPackingStack(); }
+  function editPackTerpilih() { if (selectedPackIdx !== null) bukaPopupPack(selectedPackIdx); }
+  function hapusPackTerpilih() {
+    if (selectedPackIdx === null) return;
+    if (!deletePackArmed) { deletePackArmed = true; btn_del_pack.innerText = 'Klik Lagi Hapus'; btn_del_pack.classList.replace('btn-mocha', 'btn-clay'); return; }
+    packingItems.splice(selectedPackIdx, 1); selectedPackIdx = null; deletePackArmed = false; resetPackDeleteButton();
+    savePackingLocal(); saveLocalState(true); renderPackingStack(); scheduleAutoSync();
+  }
+  function renderPackingStack() {
+    const total = packingItems.length, checkedCount = packingItems.filter(x => Boolean(x.checked)).length;
+    pack_progress_badge.innerText = `${checkedCount} / ${total} Tercentang`;
+    const ownersToRender = PACK_OWNERS.includes(packFilter) ? [packFilter] : PACK_OWNERS;
+    pack_stack_list.innerHTML = ownersToRender.map(owner => {
+      const allOwner = packingItems.map((r, idx) => ({ r, idx })).filter(x => x.r.owner === owner);
+      const colChecked = allOwner.filter(x => Boolean(x.r.checked)).length;
+      const pct = allOwner.length ? Math.round((colChecked / allOwner.length) * 100) : 0;
+      const visibleItems = packFilter === 'UNCHECKED' ? allOwner.filter(x => !x.r.checked) : allOwner;
+      const collapsed = Boolean(packCollapsed[owner]);
+      return `
+        <div class="pack-block ${collapsed ? 'is-collapsed' : ''}" data-owner="${owner}">
+          <div class="pack-block-head" onclick="togglePackCollapse('${owner}', event)">
+            <div class="pack-block-left"><span>${collapsed ? '▸' : '▾'}</span><span>${owner}</span></div>
+            <div class="pack-block-right"><span class="pack-col-count">${colChecked}/${allOwner.length} (${pct}%)</span></div>
+          </div>
+          <div class="pack-progress-wrap"><div class="pack-progress-bar" style="width:${pct}%;"></div></div>
+          <div class="pack-block-body">
+            ${visibleItems.length ? visibleItems.map(({ r, idx }) => `
+              <div class="pack-item ${r.checked ? 'is-checked' : ''} ${idx === selectedPackIdx ? 'is-selected' : ''}" onclick="pilihPack(${idx})">
+                <input type="checkbox" ${r.checked ? 'checked' : ''} onclick="togglePackCheck(${idx}, event)">
+                <div class="pack-item-main">
+                  <strong>${escapeHtml(toProperCase(r.item))}</strong>
+                  ${r.catatan ? `<small>${escapeHtml(toProperCase(r.catatan))}</small>` : ''}
+                </div>
+                <div class="pack-item-actions"><button type="button" class="pack-mini-btn" onclick="event.stopPropagation(); bukaPopupPack(${idx});">Edit</button></div>
+              </div>
+            `).join('') : `<p class="note" style="text-align:center;padding:8px 4px;">${packFilter === 'UNCHECKED' ? 'Semua item sudah dicek.' : 'Belum ada item.'}</p>`}
+          </div>
+        </div>`;
+    }).join('');
+    const hasSel = selectedPackIdx !== null && packingItems[selectedPackIdx];
+    btn_edit_pack.disabled = !hasSel; btn_del_pack.disabled = !hasSel;
+  }
+
+  /* Sync */
+  async function muatDariSheet(showToast = true) {
+    if (!SHEET_API_URL) return;
+    try {
+      const json = await (await fetch(`${SHEET_API_URL}?action=getAll&_=${Date.now()}`)).json();
+      if (json?.logs) { fuelLogs = { Veloz: (json.logs.Veloz || []).slice(-14), Visto: (json.logs.Visto || []).slice(-14) }; saveLogsLocal(); renderLogBBM(); }
+      if (Array.isArray(json?.expenses)) { expenses = json.expenses; saveExpensesLocal(); renderExpenses(); }
+      if (Array.isArray(json?.packing)) { packingItems = json.packing.map(p => ({ ...p, item: toProperCase(p.item), catatan: toProperCase(p.catatan) })); savePackingLocal(); renderPackingStack(); }
+      if (json?.checklistSheet) {
+        (json.checklistSheet.checklistRows || []).forEach(c => { const cb = document.getElementById(`chk_row_${c.row}`); if (cb) { cb.checked = Boolean(c.checked); toggleChecklistStyle(c.row); } });
+        const m = json.checklistSheet.meterRows13_14;
+        if (m) { kwh_awal.value = m.row13?.berangkat || ''; kwh_akhir.value = m.row13?.pulang || ''; pdam_awal.value = m.row14?.berangkat || ''; pdam_akhir.value = m.row14?.pulang || ''; hitungMeteran(); }
+      }
+      if (json?.durationSheet) applyDurationFromSheet(json.durationSheet);
+      syncMeta = { state: 'synced', lastSyncedAt: new Date().toISOString() }; saveLocalState(false);
+      if (showToast) showStatus('Data terbaru dimuat dari Google Sheet.');
+    } catch (e) { syncMeta.state = 'error'; saveLocalState(false); if (showToast) showStatus('Gagal memuat: ' + e.message); }
+  }
+
+  function buildTabPayload(tabKey) {
+    const d = getDurationState();
+    const fmtDurDate = v => {
+      const p = parseAnyDate(v);
+      return p ? toLongDateID(p) : (v || '-');
+    };
+    const payload = { action: 'syncTab', tab: tabKey };
+    if (tabKey === 'all' || tabKey === 'fuel') payload.fuelLogs = { Veloz: (fuelLogs.Veloz || []).slice(-14), Visto: (fuelLogs.Visto || []).slice(-14) };
+    if (tabKey === 'all' || tabKey === 'checklist') {
+      payload.checklistSheet = {
+        checklistRows: CHECKLIST_ROWS_6_14.map(it => ({ row: it.row, checked: document.getElementById(`chk_row_${it.row}`).checked })),
+        meterRows13_14: {
+          row13: { berangkat: parseRibuan(kwh_awal.value), pulang: parseRibuan(kwh_akhir.value) },
+          row14: { berangkat: parseRibuan(pdam_awal.value), pulang: parseRibuan(pdam_akhir.value) }
+        }
+      };
+    }
+    if (tabKey === 'all' || tabKey === 'duration') {
+      const activeYear = String(document.getElementById('trip_year').value || d.year || '2027').trim();
+      payload.durationSheet = {
+        year: Number(activeYear) || 2027,
+        travelDate: d.tgl_pergi || '',
+        returnDate1: d.tgl_pulang_h1 || '',
+        returnDate2: d.tgl_pulang_h2 || '',
+        rowsDToK: [
+          [d.p1, dur_p12.innerText, d.p2, dur_p23.innerText, d.p3, dur_p34.innerText, d.p4, dur_pergi_tot.innerText],
+          [d.b1, dur_b12.innerText, d.b2, dur_b23.innerText, d.b3, dur_b34.innerText, d.b4, dur_pulang_h1.innerText],
+          [d.b5, dur_pulang_h2.innerText, '-', '-', '-', '-', d.b6, dur_pulang_tot.innerText]
+        ],
+        returnNote: `Pergi: ${fmtDurDate(d.tgl_pergi)} | H1: ${fmtDurDate(d.tgl_pulang_h1)} | H2: ${fmtDurDate(d.tgl_pulang_h2)} | Total Pulang: ${dur_pulang_tot.innerText}`
+      };
+    }
+    if (tabKey === 'all' || tabKey === 'expenses') {
+      payload.expensesSheet = {
+        sheetName: 'Expenses',
+        rows: expenses.map(e => ({ kategori: e.kategori, tgl: e.tgl, keterangan: e.keterangan, jumlahCell: e.isFormula ? e.rawJumlah : e.jumlah, isFormula: Boolean(e.isFormula) }))
+      };
+    }
+    if (tabKey === 'all' || tabKey === 'packing') {
+      const normalized = packingItems.map(p => ({ owner: p.owner, item: toProperCase(p.item), catatan: toProperCase(p.catatan || ''), checked: Boolean(p.checked) }));
+      payload.packingSheet = { sheetName: 'Packing', rows: normalized };
+      payload.packing = normalized;
+    }
+    return payload;
+  }
+
+  async function syncTabToSheet(tabKey) {
+    saveLocalState(false);
+    if (!SHEET_API_URL) return;
+    const labelMap = { fuel: 'Log Bensin', checklist: 'Checklist Rumah', duration: 'Durasi', expenses: 'Pengeluaran', packing: 'List Packing' };
+    try {
+      const res = await fetch(SHEET_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(buildTabPayload(tabKey))
+      });
+      const text = await res.text();
+      let json = {};
+      try { json = JSON.parse(text); } catch (e) {}
+      if (json.ok === false || json.status === 'error') throw new Error(json.message || 'Apps Script mengembalikan error');
+      syncMeta = { state: 'synced', lastSyncedAt: new Date().toISOString() }; saveLocalState(false);
+      showStatus(json.message || `${labelMap[tabKey] || 'Tab'} disimpan ke Google Sheet.`);
+    } catch (e) {
+      syncMeta.state = 'error'; saveLocalState(false);
+      showStatus(`Gagal simpan ${labelMap[tabKey] || 'tab'}: ` + e.message);
+    }
+  }
+
+  async function syncAllToSheets(silent = false) {
+    saveLocalState(false);
+    if (!SHEET_API_URL) return;
+    try {
+      const res = await fetch(SHEET_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(buildTabPayload('all'))
+      });
+      const text = await res.text();
+      let json = {};
+      try { json = JSON.parse(text); } catch (e) {}
+      if (json.ok === false || json.status === 'error') throw new Error(json.message || 'Apps Script mengembalikan error');
+      syncMeta = { state: 'synced', lastSyncedAt: new Date().toISOString() }; saveLocalState(false);
+      if (!silent) showStatus(json.message || 'Semua tab tersinkron ke Google Sheet.');
+    } catch (e) {
+      syncMeta.state = 'error'; saveLocalState(false);
+      if (!silent) showStatus('Gagal sync: ' + e.message);
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    setCalendarValue('dur_pergi', tgl_pergi.value);
+    setCalendarValue('dur_h1', tgl_pulang_h1.value);
+    setCalendarValue('dur_h2', tgl_pulang_h2.value);
+    loadLocalState(); renderLogBBM(); renderExpenses(); renderPackingStack(); hitungMeteran(); hitungDurasiAll();
+    if (SHEET_API_URL && auto_sync_toggle.checked) muatDariSheet(false);
+  });
+</script>
+</body>
+</html>
